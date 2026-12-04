@@ -69,7 +69,7 @@ def WritePlayers(FileName, Players):
         file.close()
         return True
     except IOError:
-        print("Cannot Save")
+        print("Cannot save")
         return False
 
 
