@@ -49,7 +49,7 @@ def ReadQuestions(FileName):
         p=-1
         for i in range(0,len(lines)-1,3):
             q=lines[i].strip()
-            a=lines[i+1].strip
+            a=lines[i+1].strip()
             p=int(lines[i+2].strip())
             r.append(Question(q,a,p))
         return r
