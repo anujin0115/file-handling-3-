@@ -38,7 +38,7 @@ def ReadPlayers(FileName):
 
 
 # Exercise 2
-def ReadPlayers(FileName):
+def ReadQuestions(FileName):
     
     try:
         r = []
