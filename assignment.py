@@ -27,7 +27,7 @@ def ReadPlayers(FileName):
         for i in lines:
             clean = i.strip()
             for c in range(len(clean)):
-                if clean[c] == ",":
+                if clean[c] == " ":
                     score = int(clean[c + 1:].strip())
                     name = clean[:c].strip()
 
