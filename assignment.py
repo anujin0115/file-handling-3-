@@ -25,13 +25,12 @@ def ReadPlayers(FileName):
         name = ""
         score = -1
         for i in range(len(lines)):
-            if lines[i].isdigit()==True:
+            if lines[i].isdigit()==False:
                 r.append([lines[i],lines[i+1]])
         return r
     except  FileNotFoundError:
         print("File not found")
         return r
-
 
 
 
