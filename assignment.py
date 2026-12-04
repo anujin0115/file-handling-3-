@@ -17,16 +17,14 @@ class Question:
 
     def GetPoints(self):
         return self.__Points
-
 def ReadPlayers(FileName):
     try:
         r = []
         file = open(FileName, "r")
         lines = file.readlines()
         name = ""
-        score=-1
+        score = -1
         for i in lines:
-            
             clean = i.strip()
             for c in range(len(clean)):
                 if clean[c] == ",":
@@ -34,11 +32,11 @@ def ReadPlayers(FileName):
                     name = clean[:c]
                     r.append([name, score])
                     break
-          
         return r
     except  FileNotFoundError:
         print("File not found")
         return r
+
 
 
 # Exercise 2
