@@ -27,7 +27,7 @@ def ReadPlayers(FileName):
         name = ""
         score = -1
         for i in range(0,len(lines)-1,2):
-            name=lines[i]
+            name=lines[i].strip()
             score=int(lines[i+1])
             r.append([name,score])
         return r
