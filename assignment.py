@@ -23,7 +23,9 @@ def ReadPlayers(FileName):
         r = []
         file = open(FileName, "r")
         lines = file.readlines()
+        name = ""
         for i in lines:
+            
             clean = i.strip()
             for c in range(len(clean)):
                 if clean[c] == ",":
