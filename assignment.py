@@ -24,6 +24,7 @@ def ReadPlayers(FileName):
         file = open(FileName, "r")
         lines = file.readlines()
         name = ""
+        score=-1
         for i in lines:
             
             clean = i.strip()
@@ -31,8 +32,9 @@ def ReadPlayers(FileName):
                 if clean[c] == ",":
                     score = int(clean[c + 2:])
                     name = clean[:c]
+                    r.append([name, score])
                     break
-            r.append([name, score])
+          
         return r
     except  FileNotFoundError:
         print("File not found")
