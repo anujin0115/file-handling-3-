@@ -38,6 +38,8 @@ def ReadPlayers(FileName):
 
 
 # Exercise 2
+def ReadPlayers(FileName):
+    
     try:
         r = []
         file = open(FileName, "r")
