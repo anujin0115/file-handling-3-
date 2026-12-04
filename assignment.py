@@ -60,11 +60,12 @@ def ReadQuestions(FileName):
 
 
 # Exercise 3
+# Exercise 3
 def WritePlayers(FileName, Players):
     try:
         file = open(FileName, "w")
         for i in range (len(Players)):
-            file.write(f"{Players[i]}\n")
+            file.write(f"{Players[i][0]}\n{Players[i][1]}\n")
         file.close()
         return True
     except IOError:
