@@ -24,21 +24,14 @@ def ReadPlayers(FileName):
         lines = file.readlines()
         name = ""
         score = -1
-        for i in lines:
-            clean = i.strip()
-            for c in range(len(clean)):
-                if clean[c] == " ":
-                    score = int(clean[c + 1:].strip())
-                    name = clean[:c].strip()
-
-
-
-                    r.append([name, score])
-                    break
+        for i in range(len(lines)):
+            if lines[i].isdigit()==True:
+                r.append([lines[i],lines[i+1]])
         return r
     except  FileNotFoundError:
         print("File not found")
         return r
+
 
 
 
