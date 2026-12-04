@@ -17,6 +17,8 @@ class Question:
 
     def GetPoints(self):
         return self.__Points
+
+
 def ReadPlayers(FileName):
     try:
         r = []
@@ -24,9 +26,10 @@ def ReadPlayers(FileName):
         lines = file.readlines()
         name = ""
         score = -1
-        for i in range(len(lines)):
-            if lines[i].isdigit()==False:
-                r.append([lines[i],lines[i+1]])
+        for i in range(0,len(lines)-1,2):
+            name=lines[i]
+            score=int(lines[i+1])
+            r.append([name,score])
         return r
     except  FileNotFoundError:
         print("File not found")
