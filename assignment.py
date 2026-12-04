@@ -28,8 +28,11 @@ def ReadPlayers(FileName):
             clean = i.strip()
             for c in range(len(clean)):
                 if clean[c] == ",":
-                    score = int(clean[c + 2:])
-                    name = clean[:c]
+                    score = int(clean[c + 1:].strip())
+                    name = clean[:c].strip()
+
+
+
                     r.append([name, score])
                     break
         return r
