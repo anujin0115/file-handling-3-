@@ -18,25 +18,23 @@ class Question:
     def GetPoints(self):
         return self.__Points
 
-# Exercise 1
 def ReadPlayers(FileName):
     try:
         r = []
         file = open(FileName, "r")
         lines = file.readlines()
         for i in lines:
-            name = ""
             clean = i.strip()
             for c in range(len(clean)):
                 if clean[c] == ",":
                     score = int(clean[c + 1:])
                     name = clean[:c]
                     break
-                r.append([name,score])
+            r.append([name, score])
         return r
     except  FileNotFoundError:
         print("File not found")
-        return -1
+        return r
 
 
 # Exercise 2
