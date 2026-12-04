@@ -38,9 +38,23 @@ def ReadPlayers(FileName):
 
 
 # Exercise 2
-def ReadQuestions(FileName):
-    # Write your code here
-    pass
+    try:
+        r = []
+        file = open(FileName, "r")
+        lines = file.readlines()
+        q=""
+        a=""
+        p=-1
+        for i in range(0,len(lines)-1,3):
+            q=lines[i].strip()
+            a=lines[i+1].strip
+            p=int(lines[i+2].strip())
+            r.append(Question(q,a,p))
+        return r
+    except  FileNotFoundError:
+        print("File not found")
+        return r
+
 
 
 # Exercise 3
