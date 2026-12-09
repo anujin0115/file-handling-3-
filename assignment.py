@@ -75,5 +75,28 @@ def WritePlayers(FileName, Players):
 
 # Exercise 4
 def ReadEmployees(FileName):
-    # Write your code here
-    pass
+    Data = []
+
+    try:
+        File = open(FileName, "r")
+        EmpID = File.readline().strip()
+        while EmpID != "":
+            Pay = float(File.readline().strip())
+            Temp = File.readline().strip()
+            try:
+                Bonus = float(Temp)
+                Title = File.readline().strip()
+            except ValueError:
+                Bonus = 0
+                Title = Temp
+
+            Data.append([EmpID, Pay, Title, Bonus])
+            EmpID = File.readline().strip()
+
+        File.close()
+        return Data
+
+    except FileNotFoundError:
+        print("File not found")
+        return Data
+
